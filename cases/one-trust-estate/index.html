@@ -1,0 +1,105 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>One Trust Estate — сайт агентства недвижимости | Астра</title>
+<meta name="description" content="Создание сайта One Trust Estate: структура и тексты, логотип, обработка портретов, дизайн интерфейса и адаптивная реализация. Кейс Эллины Стецовой."><link rel="canonical" href="https://astrapsc.ru/cases/one-trust-estate/"><meta property="og:title" content="One Trust Estate — Website Design"><meta property="og:description" content="От исходных материалов до готового сайта. Кейс Эллины Стецовой."><meta property="og:type" content="article"><meta property="og:image" content="https://astrapsc.ru/cases/one-trust-estate/cover.jpg"><style>
+*{box-sizing:border-box}html{scrollbar-gutter:stable}body{margin:0;background:#101010;color:#eee}[hidden]{display:none!important}
+img,video{display:block;width:100%;height:auto}a{color:inherit}a:focus-visible{outline:2px solid white;outline-offset:5px}
+.motion-track{height:100vh;height:100svh}.scroll-motion .motion-track{height:calc(100svh + var(--motion-distance,360vh))}
+.motion-stage{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;background:#101010}
+nav{position:absolute;z-index:2;top:0;left:0;right:0;font:13px Arial,sans-serif;display:flex;align-items:center;gap:20px;padding:20px;opacity:0;visibility:hidden;transform:translateY(-8px);pointer-events:none;transition:opacity .3s ease,transform .3s ease,visibility .3s}.header-visible nav{opacity:1;visibility:visible;transform:none;pointer-events:auto}nav span{margin-right:auto}nav a{white-space:nowrap}
+.motion-picture{flex:1;min-height:0;display:flex;justify-content:center;align-items:center;overflow:hidden;padding:64px 24px 12px}
+.motion-picture video,.motion-picture img{width:100%;height:100%;max-width:1400px;object-fit:contain;flex:none}
+.motion-hint{flex:none;margin:0;text-align:center;font:12px Arial,sans-serif;color:#aaa;padding:10px 16px 16px}
+.case-content{max-width:1400px;margin:auto}
+@media(max-width:600px){nav{font-size:10px;gap:10px;padding:12px}.motion-hint{font-size:11px}.motion-picture{padding:48px 12px 8px}}
+@media(prefers-reduced-motion:reduce){.scroll-motion .motion-track{height:100svh}}
+</style></head><body>
+<section class="motion-track" id="motion-track" aria-label="Интерактивная презентация сайта">
+<div class="motion-stage" id="motion-stage">
+<nav id="case-header" aria-hidden="true" inert><span>ONE TRUST ESTATE / WEBSITE DESIGN</span><a href="../../#portfolio">← Астра</a><a href="#case-content">К кейсу ↓</a><a href="case.pdf">PDF ↗</a></nav>
+<div class="motion-picture">
+<video id="hero-motion" width="2080" height="1386" muted playsinline preload="auto" poster="motion/03-device-closed.jpg" aria-describedby="motion-hint" aria-label="Прокрутка управляет открытием ноутбука и просмотром сайта"><source src="motion/03-device-scroll.mp4" type="video/mp4"></video>
+<img id="motion-still" src="motion/03-device-open.jpg" width="2080" height="1386" alt="Открытый ноутбук с сайтом One Trust Estate" hidden>
+</div><p class="motion-hint" id="motion-hint">Прокрутите, чтобы открыть ноутбук ↓</p>
+</div></section>
+<main class="case-content" id="case-content"><img src="assets/02-brief-and-role.webp" width="2800" height="3220" alt="Исходные материалы, задача и роль автора" loading="lazy">
+<img src="assets/03-creation-and-identity.webp" width="2800" height="2960" alt="Работа над содержанием и логотипом" loading="lazy">
+<img src="assets/04-service-structure.webp" width="2800" height="3160" alt="Структура шести направлений услуг" loading="lazy">
+<img src="assets/05-visual-system.webp" width="2800" height="2760" alt="Типографика, палитра и изображения" loading="lazy">
+<img src="assets/06-portrait-direction.webp" width="2800" height="2460" alt="Обработка портретов сотрудников" loading="lazy">
+<img src="assets/07-process-and-person.webp" width="2800" height="5100" alt="Как работает агентство и знакомство с основателем" loading="lazy">
+<img src="assets/08-inquiry.webp" width="2800" height="3680" alt="Форма заявки: заполнение, проверка и отправка" loading="lazy">
+<img src="assets/09-mobile-adaptation.webp" width="2800" height="3980" alt="Мобильная адаптация" loading="lazy">
+<a href="https://onetrustestate.ru/" aria-label="Открыть сайт One Trust Estate"><img src="assets/10-result.webp" width="2800" height="2440" alt="Результат проекта и ссылка на сайт" loading="lazy"></a></main><script>(() => {
+  const video = document.getElementById('hero-motion');
+  const track = document.getElementById('motion-track');
+  const stage = document.getElementById('motion-stage');
+  const still = document.getElementById('motion-still');
+  const hint = document.getElementById('motion-hint');
+  const header = document.getElementById('case-header');
+  const root = document.documentElement;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let targetTime = 0;
+  let scheduled = false;
+  let failed = false;
+
+  const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
+  function showHeader(visible) {
+    stage.classList.toggle('header-visible', visible);
+    header.inert = !visible;
+    header.setAttribute('aria-hidden', String(!visible));
+  }
+  function timeAt(progress, duration) {
+    const end = Math.max(0, duration - 1 / 24);
+    if (progress <= .30) return Math.min(end, progress / .30 * 5.67);
+    if (progress <= .38) return Math.min(end, 5.67 + (progress - .30) / .08 * 3);
+    return 8.67 + (progress - .38) / .62 * (end - 8.67);
+  }
+  function seekLatest() {
+    if (failed || reduced.matches || !Number.isFinite(video.duration) || video.seeking) return;
+    // Decode only the newest requested position; never queue old wheel events.
+    if (Math.abs(video.currentTime - targetTime) > 1 / 48) video.currentTime = targetTime;
+  }
+  function update() {
+    scheduled = false;
+    if (failed || reduced.matches) return;
+    const rect = track.getBoundingClientRect();
+    const travel = Math.max(1, rect.height - stage.getBoundingClientRect().height);
+    const progress = clamp(-rect.top / travel, 0, 1);
+    showHeader(progress >= .30);
+    hint.textContent = progress < .30 ? 'Прокрутите, чтобы открыть ноутбук ↓'
+      : progress < .96 ? 'Продолжайте прокрутку — сайт внутри ноутбука ↓'
+      : 'Дальше — кейс ↓';
+    if (Number.isFinite(video.duration)) {
+      targetTime = timeAt(progress, video.duration);
+      seekLatest();
+    }
+  }
+  function schedule() {
+    if (!scheduled) { scheduled = true; requestAnimationFrame(update); }
+  }
+  function configure() {
+    video.pause();
+    const enabled = !reduced.matches && !failed;
+    root.classList.toggle('scroll-motion', enabled);
+    root.style.setProperty('--motion-distance', Math.max(innerHeight * 3.6, 1800) + 'px');
+    video.hidden = !enabled;
+    still.hidden = enabled;
+    showHeader(!enabled);
+    if (!enabled) hint.textContent = 'Дальше — кейс ↓';
+    schedule();
+  }
+  video.removeAttribute('autoplay');
+  video.loop = false;
+  video.pause();
+  // Playback stays paused. Scrolling is the only input to the animation timeline.
+  video.addEventListener('play', () => video.pause());
+  video.addEventListener('loadedmetadata', schedule);
+  video.addEventListener('loadeddata', schedule);
+  video.addEventListener('seeked', seekLatest);
+  video.addEventListener('error', () => { failed = true; configure(); });
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', configure, { passive: true });
+  window.addEventListener('pageshow', schedule);
+  reduced.addEventListener('change', configure);
+  configure();
+})();
+</script></body></html>
